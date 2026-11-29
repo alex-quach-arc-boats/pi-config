@@ -25,30 +25,31 @@
       ]
     },
     "amazon-bedrock": {
+      "baseUrl": "https://bedrock-runtime-fips.us-gov-west-1.amazonaws.com",
       "models": [
         {
-          "id": "us-gov.anthropic.claude-sonnet-4-5-20250929-v1:0",
-          "name": "Claude Sonnet 4.5 GovCloud",
-          "api": "bedrock-converse-stream",
-          "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+          "id": "us-gov.anthropic.claude-sonnet-5-5",
+          "name": "Claude Sonnet 5.5 GovCloud",
           "reasoning": true,
-          "input": ["text", "image"],
-          "contextWindow": 200000,
-          "maxTokens": 64000,
-          "inputLimits": {
-            "images": {
-              "maxPerMessage": 20,
-              "resize": {
-                "maxWidth": 2000,
-                "maxHeight": 2000,
-                "maxBytes": 4718592,
-                "jpegQuality": 80
-              }
-            }
-          },
-          "compat": {
-            "supportsStrictMode": true
-          }
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "input": ["text", "image"]
+        },
+        {
+          "id": "us-gov.anthropic.claude-opus-5-5",
+          "name": "Claude Opus 5.5 GovCloud",
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "input": ["text", "image"]
+        },
+        {
+          "id": "us-gov.anthropic.claude-haiku-5-5",
+          "name": "Claude Haiku 5.5 GovCloud",
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "input": ["text", "image"]
         }
       ]
     }

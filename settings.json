@@ -13,6 +13,8 @@
   "modelThinkingLevels": {
     "isoquant/glm-5.3-flash": "max",
     "opencode/gpt-6.1-sol": "medium",
+    "opencode/gpt-6-luna": "max",
+    "openrouter/openai/gpt-6-luna": "max",
     "openrouter/openai/gpt-6.1-sol": "medium"
   },
   "extensions": [
