@@ -21,6 +21,19 @@
           "thinkingLevelMap": {
             "max": "max"
           }
+        },
+        {
+          "id": "deepseek-v4.1-flash-1017-fast",
+          "name": "Deepseek V4.1 Flash 1017 Fast",
+          "reasoning": true,
+          "contextWindow": 1048576,
+          "maxTokens": 128000,
+          "compat": {
+            "supportsDeveloperRole": false
+          },
+          "thinkingLevelMap": {
+            "max": "max"
+          }
         }
       ]
     },

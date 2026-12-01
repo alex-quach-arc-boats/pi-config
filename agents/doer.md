@@ -2,7 +2,7 @@
 name: doer
 description: Implements an accepted bounded task and reports focused validation.
 advertise: true
-model: isoquant/glm-5.3-flash
+model: isoquant/deepseek-v4.1-flash-1017-fast
 thinking: max
 tools: read, bash, edit, write, grep, find, ls
 systemPromptMode: append

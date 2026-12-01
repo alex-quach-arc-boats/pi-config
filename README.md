@@ -24,13 +24,6 @@ Launch from any project. Pi reads `settings.json`, `models.json`, `agents/`, `sk
 
 The package catalog advertises exactly the four configured agents. Built-in package agents are disabled through `subagents.disableBuiltins` and the primary is not a subagent. Its `agents/primary.md` file is body-only, so the package parser (which requires frontmatter `name` and `description`) skips it.
 
-| Agent | Model | Tools |
-|---|---|---|
-| thinker | opencode/claude-opus-5-5 | read, grep, find, ls |
-| doer | isoquant/glm-5.3-flash (thinking max) | read, bash, edit, write, grep, find, ls |
-| reviewer | opencode/gpt-6.1-sol | read, grep, find, ls |
-| ui-designer | opencode/gpt-5.6-terra | read, grep, find, ls |
-
 Descriptions reuse the original harness agent definitions. Launch natively, for example `subagent({ agent: "thinker", task: "..." })`. With workflow scripts disabled, `tasks: [{ agent, task }, ...]` still runs children in parallel and returns their results in order.
 
 Children run in the background by default (`asyncByDefault: true`) with fresh context (`defaultSubagentContext: fresh`, depth 1). Each agent file opts explicitly into `systemPromptMode: append` plus project context, global context, and the discovered skills catalog, so every inherited context is a declared frontmatter choice rather than a default. Nested delegation is blocked (`allowNestedSubagents: false`). The `doer` declares `thinking: max` in its frontmatter, matching the model-level pin in `settings.json`.

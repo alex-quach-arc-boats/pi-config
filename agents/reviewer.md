@@ -2,7 +2,7 @@
 name: reviewer
 description: Provides read-only implementation reviews.
 advertise: true
-model: opencode/gpt-6.1-sol
+model: opencode/gpt-6.2-sol
 tools: read, bash, write, grep, find, ls
 systemPromptMode: append
 inheritProjectContext: true

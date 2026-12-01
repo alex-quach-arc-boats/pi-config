@@ -35,7 +35,7 @@ const server = http.createServer((req, res) => {
 	});
 	req.on("end", () => {
 		captured = { authorization: req.headers.authorization ?? "", body };
-		const base = { id: "chatcmpl-fixture", object: "chat.completion.chunk", created: Math.floor(Date.now() / 1000), model: "glm-5.3-flash" };
+		const base = { id: "chatcmpl-fixture", object: "chat.completion.chunk", created: Math.floor(Date.now() / 1000), model: "deepseek-v4.1-flash-1017-fast" };
 		res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache" });
 		res.write(`data: ${JSON.stringify({ ...base, choices: [{ index: 0, delta: { role: "assistant", content: "MOOP" }, finish_reason: null }] })}\n\n`);
 		res.write(`data: ${JSON.stringify({ ...base, choices: [{ index: 0, delta: {}, finish_reason: "stop" }] })}\n\n`);
@@ -85,7 +85,7 @@ function runPi(fixture) {
 		"--no-skills", "--no-prompt-templates", "--no-themes",
 		"--no-extensions", "-e", HARNESS_PATH,
 		"--no-session", "--print",
-		"--model", "isoquant/glm-5.3-flash", "--thinking", "max",
+		"--model", "isoquant/deepseek-v4.1-flash-1017-fast", "--thinking", "max",
 		"--append-system-prompt", fixture.agentsFile,
 		"--api-key", "dummy",
 		"--", "hi",
@@ -114,7 +114,7 @@ try {
 	assert.ok(captured, "loopback server received no chat completions request");
 
 	const request = JSON.parse(captured.body);
-	assert.equal(request.model, "glm-5.3-flash");
+	assert.equal(request.model, "deepseek-v4.1-flash-1017-fast");
 	assert.equal(request.stream, true);
 	assert.equal(captured.authorization, "Bearer dummy", "the loopback request must carry the dummy key");
 	const first = request.messages[0];

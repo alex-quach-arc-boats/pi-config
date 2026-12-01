@@ -146,7 +146,7 @@ function fullSession(overrides = {}) {
 		cwd: "~/github/pi-config",
 		sessionName: "demo",
 		autoCompactEnabled: true,
-		modelId: "gpt-6.1-sol",
+		modelId: "gpt-6.2-sol",
 		providerId: "opencode",
 		reasoning: true,
 		thinkingLevel: "high",
@@ -231,7 +231,7 @@ test("counters are removed while cost, cache hits, context, and the model line s
 	const stats = lines[1];
 	assert.equal(visibleWidth(stats), 100);
 	assert.ok(stats.includes(`CH72.8% $0.027 34.2%/400k (auto)`), stats);
-	assert.ok(plain(stats).trimEnd().endsWith(`(opencode) gpt-6.1-sol • high`), stats);
+	assert.ok(plain(stats).trimEnd().endsWith(`(opencode) gpt-6.2-sol • high`), stats);
 	assert.equal(plain(stats).trimEnd().length, 100, "model must stay right-aligned");
 	assert.ok(!/[↑↓]/.test(stats), stats);
 	assert.ok(!/\b[RW][0-9]/.test(stats), stats);
@@ -244,7 +244,7 @@ test("counters are removed while cost, cache hits, context, and the model line s
 test("the freed counter width restores the provider prefix", () => {
 	const lines = makeComponent().render(80);
 	assert.ok(baseline80[1].includes("↑1.2k"), "baseline fixture sanity");
-	assert.ok(lines[1].includes(`(opencode) gpt-6.1-sol • high`), lines[1]);
+	assert.ok(lines[1].includes(`(opencode) gpt-6.2-sol • high`), lines[1]);
 	assert.ok(lines[1].includes("CH72.8% $0.027 34.2%/400k (auto)"), lines[1]);
 	assert.equal(visibleWidth(lines[1]), 80);
 });
@@ -262,7 +262,7 @@ test("subscription marker and routed model survive the patch", () => {
 	const stats = lines[1];
 	assert.ok(stats.includes(`$0.027 (sub)`), stats);
 	assert.ok(stats.includes(`CH72.8%`), stats);
-	assert.ok(plain(stats).trimEnd().endsWith(`(opencode) gpt-6.1-sol • high → glm-5.3-flash • max`), stats);
+	assert.ok(plain(stats).trimEnd().endsWith(`(opencode) gpt-6.2-sol • high → glm-5.3-flash • max`), stats);
 	assert.equal(visibleWidth(stats), 120);
 	assert.ok(!/[↑↓]/.test(stats), stats);
 });
